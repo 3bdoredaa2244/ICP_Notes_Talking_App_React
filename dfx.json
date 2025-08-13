@@ -6,8 +6,8 @@
       "package": "encrypted_notes_backend"
     },
     "internet-identity": {
-      "candid": "https://github.com/dfinity/internet-identity/releases/latest/download/internet_identity.did",
       "type": "custom",
+      "candid": "https://github.com/dfinity/internet-identity/releases/latest/download/internet_identity.did",
       "specified_id": "rdmx6-jaaaa-aaaaa-aaadq-cai",
       "remote": {
         "id": {
@@ -17,21 +17,21 @@
       "wasm": "https://github.com/dfinity/internet-identity/releases/latest/download/internet_identity_dev.wasm.gz"
     },
     "www": {
-      "dependencies": ["encrypted_notes", "internet-identity"],
-      "build": [
-        "cd frontend && npm i --include=dev && npm run build && cd - && rm -r public > /dev/null 2>&1; cp -r frontend/public ./"
-      ],
-      "frontend": {
-        "entrypoint": "public/index.html"
-      },
-      "source": ["public/"],
       "type": "assets",
+      "dependencies": ["encrypted_notes", "internet-identity"],
+      "source": ["frontend"],
+      "frontend": {
+        "entrypoint": "index.html"
+      },
+      "build": [
+        "cd frontend && npm install && npm run build && cd - && rm -rf public > /dev/null 2>&1; cp -r frontend/build ./"
+      ],
       "output_env_file": "frontend/.env"
     }
   },
   "networks": {
     "local": {
-      "bind": "localhost:8000",
+      "bind": "127.0.0.1:8000",
       "type": "ephemeral"
     }
   }

@@ -1,10 +1,11 @@
 module.exports = {
-  content: [
-    './public/index.html',
-    './src/**/*.svelte',
-  ],
+  purge: ["./src/**/*.{js,jsx,ts,tsx}", "./public/index.html"],
+  darkMode: false, // or 'media' or 'class'
   theme: {
     extend: {},
   },
-  plugins: [require('daisyui'), require('@tailwindcss/line-clamp')],
+  variants: {
+    extend: {},
+  },
+  plugins: [],
 };

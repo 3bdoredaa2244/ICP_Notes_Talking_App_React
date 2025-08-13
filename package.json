@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@dfinity/agent": "^3.2.1",
+    "@dfinity/auth-client": "^3.2.1",
+    "@dfinity/candid": "^3.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1"
+  }
+}
